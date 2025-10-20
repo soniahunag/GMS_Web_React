@@ -1,0 +1,62 @@
+:root  /*宣告全文件樹的根(html)的css，也就是整站都能用*/
+{
+    --bg:#0f172A;  /*whole website background color*/
+    --panel:#111827; /*Side bar background color*/
+    --muted: #94A3B8; /*hint text*/
+    --text: #E5E7EB; /*main font color*/
+    --accent : #7C3AEB; /*active, border, highlight*/
+    --border: #1F2937; /*border*/
+}
+
+*{box-sizing: border-box;}  /*定義內容不超出元素自身的外框*/
+html,body,#root {height: 100%;} /*定義內容高度撐滿*/
+body 
+{
+    margin: 0; /*移除瀏覽器預設的邊距*/
+    background: var(--bg); /*設定全域背景色*/
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+}
+.app-shell  /*裝左側SideBar 和右側內容讓他們水平排列且頁面滿版*/
+{
+    display: flex;
+    min-height: 100vh;
+}
+.sidebar
+{
+    width: 260px;
+    background-color: var(--panel);
+    border: right 1px solid var(--border);
+    padding:16px;
+}
+.brand
+{
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.side-nav
+{
+    display: flex;
+    flex-direction: column;
+    gap:8px;
+}
+.side-link
+{
+    text-decoration: none;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-radius: 8px;
+    display: block;
+}
+.side-link.active
+{
+    color:var(--text);
+    background: rgba(124,58,237,.18);
+    border: 1px solid var(--accent);
+}
+.app-content
+{
+    flex: 1;
+    padding: 24px;
+    overflow: auto;
+}

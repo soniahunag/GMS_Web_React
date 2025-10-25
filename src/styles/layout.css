@@ -31,10 +31,21 @@ body
     background-color: var(--panel);
     border: right 1px solid var(--border);
     padding:16px;
+    height: 100vh;
+    display: flex; flex-direction: column;
+    border-right: 1px solid var(--border);
+}
+.brand-row
+{
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
 }
 .brand
 {
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1.1rem;
     margin-bottom: 12px;
 }
 .side-nav
@@ -56,6 +67,17 @@ body
     color:var(--text);
     background: rgba(124,58,237,.18);
     border: 1px solid var(--accent);
+}
+.side-scroll
+{
+    flex: 1 1 auto; /*填滿剩餘高度*/
+    overflow: auto; /*超出高度時出現scroll bar*/
+    padding: 8px 8px 10px 8px;
+}
+.side-footer
+{
+    border-top: 1px solid var(--border);
+    padding: 10px 12px;
 }
 .mr-1{ margin-right: 6px;}
 /*function pages content*/
@@ -82,3 +104,24 @@ body
 .subnav{ display: flex; flex-direction: column; gap: 6px;
 margin-left: 20px; margin-top: 6px;}
 .subnav .side-link{ padding-left:6px; font-size: .95rem;}
+/*language component*/
+.lang{margin-left: auto; display: flex; align-items: center; gap:6px;}
+.lang select
+{
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 4px 8px; outline: none;
+}
+/*user login/logout components*/
+.user-row{ display: flex; align-items: center; gap:8px; color: var(--text);}
+.user-id {font-weight: 600;}
+.link-btn{
+    display: flex; align-items: center; gap: 6px;
+    background: transparent; color: var(--muted);
+    border: 0; cursor: pointer; padding: 4px 6px; border-radius: 6px;
+}
+.link-btn:hover{background: rgb(255, 255, 255,.06); color:var(--text);} 
+.spacer {flex:1;}
+.copyright{ margin-top: 6px; font-size: 12px; color: var(--muted);}
+/*scroll bar*/
+.side-scroll::-webkit-scrollbar-track{background: transparent;}

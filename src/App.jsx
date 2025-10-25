@@ -6,6 +6,7 @@ import AppLayout from './layouts/AppLayout'  /*menu bar*/
 /* dynamic loading the component with file at first time , 
 Suspense : waiting boundary for before the lazy component load complete, show fallback*/
 import { lazy, Suspense } from "react";  
+
 /* main page */
 const Dashboard = lazy(()=> import ('./pages/Dashboard'))
 /* realtime function pages */

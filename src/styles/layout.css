@@ -1,3 +1,4 @@
+/*all*/
 :root  /*宣告全文件樹的根(html)的css，也就是整站都能用*/
 {
     --bg:#0f172A;  /*whole website background color*/
@@ -17,11 +18,13 @@ body
     color: var(--text);
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
 }
+/*page template*/
 .app-shell  /*裝左側SideBar 和右側內容讓他們水平排列且頁面滿版*/
 {
     display: flex;
     min-height: 100vh;
 }
+/*menu bar*/
 .sidebar
 {
     width: 260px;
@@ -54,9 +57,28 @@ body
     background: rgba(124,58,237,.18);
     border: 1px solid var(--accent);
 }
+.mr-1{ margin-right: 6px;}
+/*function pages content*/
 .app-content
 {
     flex: 1;
     padding: 24px;
     overflow: auto;
 }
+/*icon alighment*/
+.svg{ vertical-align: middle;}
+/*group*/
+.group {margin-top: 10px;}
+.group-header {width: 100%; display: flex; align-items: center; gap:8px;
+    padding: 8px 10px; background:transparent; border: 0;
+    color: var(--muted); cursor: pointer; text-align: left;  border-radius: 8px;}
+.group-header:hover{background: rgba(255,255,255,.04); color: var(--text);}
+/*parent node arrow*/
+.chev {transition:transform .2s ease; opacity: .9;}
+.chev.open{ transform: rotate(90deg);}
+.group-title{font-weight: 600;}
+.group-icon{opacity: .9;}
+/*sub nodes*/
+.subnav{ display: flex; flex-direction: column; gap: 6px;
+margin-left: 20px; margin-top: 6px;}
+.subnav .side-link{ padding-left:6px; font-size: .95rem;}

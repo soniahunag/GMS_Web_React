@@ -1,0 +1,78 @@
+/* ===========================
+   Dashboard 專用樣式（作用域：.dashboard）
+   =========================== */
+
+   /* 只作用在 Dashboard 頁面 */
+.dashboard {
+  /* 讓內容區是直向排列，並可撐滿主畫面寬度 */
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* TopBar：一定要吃滿寬度 → margin-left:auto 才能生效 */
+.dashboard .dashboard-top {
+  display: flex;
+  align-items: center;
+  width: 100%;          /* 關鍵：吃滿主內容寬度 */
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+
+/* 左側區塊（如連線狀態）維持內容本身寬度 */
+.dashboard .dashboard-top .system-connection {
+  flex: 0 0 auto;
+}
+
+/* 右側鈴鐺容器：推到最右邊 */
+.dashboard .dashboard-top .notification {
+  margin-left: auto;    /* 關鍵：把它推到最右 */
+  display: flex;
+  align-items: center;
+  position: relative;   /* popover 的定位基準 */
+}
+
+/* 鈴鐺按鈕（確保有寬高可點） */
+.dashboard .notification-bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.dashboard .notification-bell:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+/* 未讀紅點 */
+.dashboard .notification-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+}
+
+/* 通知面板（靠右對齊鈴鐺） */
+.dashboard .notification-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 280px;
+  max-height: 60vh;
+  overflow: auto;
+  z-index: 50;
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  padding: 8px;
+}

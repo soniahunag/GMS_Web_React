@@ -8,7 +8,7 @@ Suspense : waiting boundary for before the lazy component load complete, show fa
 import { lazy, Suspense } from "react";  
 //test branch
 /* main page */
-const Dashboard = lazy(()=> import ('./pages/Dashboard'))
+const Dashboard = lazy(()=> import ('./pages/dashboard'))
 /* realtime function pages */
 const JobManagement =lazy(()=> import('./pages/realtime/JobManagement'))
 const AMRDataManagement = lazy(()=>import('./pages/realtime/AMRDataManagement'))
@@ -38,7 +38,8 @@ export default function APP()
         {/* 建立外層共用版型（左側選單和右側內容） */}
         <Route element={<AppLayout />}>
         {/* 主頁面要 Dashboard*/}
-          <Route index element = {<Dashboard />} />
+          <Route index element = {<Navigate to="dashboard" replace />} />
+          <Route path ="dashboard" element={<Dashboard/>}/>
         {/* 建立功能列表要導向的Route-realtime*/} 
           <Route path="realtime" element={<EmptyLayout />}>
         {/* 建立功能列表要導向的Route-realtime 群組內的子功能*/}  

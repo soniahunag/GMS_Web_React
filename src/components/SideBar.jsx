@@ -68,7 +68,7 @@ onChangeLang = ()=>{}
             <div className="side-scroll">
             {/*首頁*/}
             <nav className="side-nav">
-                <NavLink to="/" className="side-link">DashBoard</NavLink>
+                <NavLink to="/dashboard" className="side-link">DashBoard</NavLink>
             </nav>
             {/*Real Time Module*/}
             <Group title="RealTime Info" basePath ="/realtime"

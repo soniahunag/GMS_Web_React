@@ -3,25 +3,29 @@
    =========================== */
 
    /* 只作用在 Dashboard 頁面 */
-.dashboard {
+.dashboard{
   /* 讓內容區是直向排列，並可撐滿主畫面寬度 */
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* TopBar：一定要吃滿寬度 → margin-left:auto 才能生效 */
 .dashboard .dashboard-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   width: 100%;          /* 關鍵：吃滿主內容寬度 */
-  padding: 8px 12px;
+  padding: 8px;
   box-sizing: border-box;
 }
 
 /* 左側區塊（如連線狀態）維持內容本身寬度 */
 .dashboard .dashboard-top .system-connection {
-  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
 }
 
 /* 右側鈴鐺容器：推到最右邊 */
@@ -29,7 +33,7 @@
   margin-left: auto;    /* 關鍵：把它推到最右 */
   display: flex;
   align-items: center;
-  position: relative;   /* popover 的定位基準 */
+  /*position: relative; */  /* popover 的定位基準 */
 }
 
 /* 鈴鐺按鈕（確保有寬高可點） */
@@ -76,3 +80,18 @@
   box-shadow: 0 12px 28px rgba(0,0,0,.35);
   padding: 8px;
 }
+.dashboard .dashboard-top .topbar-right{
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dashboard .system-connection{
+  font-size: 0.85rem;
+}
+.dashboard .system-connection .conn-row
+{
+  line-height: 1.15;
+  gap: 6px;
+}
+.dashboard .system-connection .conn-dot {width: 9px; height: 9px;}

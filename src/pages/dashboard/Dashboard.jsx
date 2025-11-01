@@ -7,6 +7,7 @@ import '../../styles/dashboard.css';
 export default function Dashboard()
 {
     const [notifications, setNotifications] = useState(notificationseed);
+    console.log('notificationseed=',notificationseed)
     const markNoticeRed =(id) => setNotifications(prev => prev.map(n=>n.id === id? {...n,read:true}:n));
     const clearNoteiceOne = (id) => setNotifications(prev=> prev.filter(n=>n.id !==id));
     const clearNoticeAll = ()=> setNotifications([]);
@@ -15,7 +16,7 @@ export default function Dashboard()
         <div className="dashboard">
             <TopBar 
             notifications={notifications}
-            onNotificaationMarkRead={markNoticeRed}
+            onNotificationMarkRead={markNoticeRed}
             onNotificationClearOne={clearNoteiceOne}
             onNotificationClearAll={clearNoticeAll}/>
 

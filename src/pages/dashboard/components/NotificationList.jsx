@@ -11,7 +11,7 @@ export default function NotificationList({items, onItemRead, onItemClear})
     }
     
     return(
-        <div className="notitfication-list">
+        <div className="notification-list">
             {items.map((n)=>(
                 <NotificationItem 
                 key={n.id}

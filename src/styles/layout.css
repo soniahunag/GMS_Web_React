@@ -10,13 +10,14 @@
 }
 
 *{box-sizing: border-box;}  /*定義內容不超出元素自身的外框*/
-html,body,#root {height: 100%;} /*定義內容高度撐滿*/
+html,body,#root {height: 100%; width: 100%;} /*定義內容高度撐滿*/
 body 
 {
     margin: 0; /*移除瀏覽器預設的邊距*/
     background: var(--bg); /*設定全域背景色*/
     color: var(--text);
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+    display: block;  /*防止任何套件把body變成flex和其他樣式*/
 }
 /*page template*/
 .app-shell  /*裝左側SideBar 和右側內容讓他們水平排列且頁面滿版*/
@@ -27,6 +28,7 @@ body
 /*menu bar*/
 .sidebar
 {
+    flex: 0 0 260px; /*固定欄寬*/  /*設定彈性盒子佈局 (Flexbox layout) 中單個彈性項目 (flex item) 的伸縮能力和初始尺寸*/
     width: 260px;
     background-color: var(--panel);
     border: right 1px solid var(--border);
@@ -81,10 +83,22 @@ body
 }
 .mr-1{ margin-right: 6px;}
 /*function pages content*/
-.app-content
+/* .app-content
 {
     flex: 1;
     padding: 24px;
+    overflow: auto;
+} */
+main.app-content
+{
+    flex : 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    
     overflow: auto;
 }
 /*icon alighment*/

@@ -1,0 +1,21 @@
+.eq-node{
+    position: absolute;
+    box-sizing: border-box;
+    background: #FCFCFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: .5px;
+    user-select: none;
+    cursor: pointer;
+    will-change: transform;
+}
+
+.eq-body{
+    padding: 4px 8px;
+    font-size: 12px;
+    pointer-events: none;
+}

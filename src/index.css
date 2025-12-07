@@ -11,6 +11,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  --panel-bg:rgba(255,255,255,0.08);
+  --panel-border:rgba(255,255,255,0.25);
 }
 
 a {

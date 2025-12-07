@@ -28,44 +28,7 @@
   align-items: center;
 }
 
-/* 右側鈴鐺容器：推到最右邊 */
-.dashboard .dashboard-top .notification {
-  margin-left: auto;    /* 關鍵：把它推到最右 */
-  display: flex;
-  align-items: center;
-  /*position: relative; */  /* popover 的定位基準 */
-}
-
-/* 鈴鐺按鈕（確保有寬高可點） */
-.dashboard .notification-bell {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  border-radius: 8px;
-}
-.dashboard .notification-bell:focus-visible {
-  outline: 2px solid #7c3aed;
-  outline-offset: 2px;
-}
-
-/* 未讀紅點 */
-.dashboard .notification-dot {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: #ef4444;
-}
-
-/* 通知面板（靠右對齊鈴鐺） */
+/* 通知面板 */
 .dashboard .notification-popover {
   position: absolute;
   top: calc(100% + 8px);
@@ -80,18 +43,159 @@
   box-shadow: 0 12px 28px rgba(0,0,0,.35);
   padding: 8px;
 }
+.dashboard .notification-list{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.dashboard .notification-item{
+  display: flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #F9FAFB;
+  box-shadow: 0 4px 8px rgba(0,0,0,.32);
+  cursor: pointer;
+  font-size: 0.85rem;
+  min-height: 44px;
+  scroll-snap-align: start;
+  margin-bottom: 6px;
+
+}
+.dashboard .notification-item:last-child{
+  margin-bottom: 0;
+}
+.dashboard .notification-item.unread{
+  opacity: 1;
+}
+.dashboard .notification-item.read{
+  opacity: 0.7;
+}
+.dashboard .notification-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #EF4444;
+  margin-right: 10px;
+}
+.dashboard .notification-date{
+  font-size: 0.78rem;
+  color: #6B7280;
+  white-space: nowrap;
+  margin-right: 12px;
+  padding-left: 12px;
+}
+.dashboard .notification-msg{
+  flex: 1;
+  color: #92400E;
+  /*use for only one line content*/
+  overflow:hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dashboard .notification-clear{
+  margin-left: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+/*topbar*/
 .dashboard .dashboard-top .topbar-right{
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: 12px;
 }
+.dashboard .dashboard-top .topbar-left{
+  display: flex;
+  align-items: flex-start;
+  gap:8px;
+  flex: 1;
+  margin-right: 16px;
+}
+.dashboard .btn-clear-notification{
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.dashboard .btn-clear-notification:hover
+{
+  background-color: rgba(255,255,255,0.16);
+}
+.dashboard .icon-clear-notification{
+  font-size: 16px;
+}
+.dashboard .notification-view
+{
+  flex:1;
+  max-width: 100%;
+  height: 44px;
+  overflow-y: auto;
+  overflow-x:hidden;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+/*system connection style*/
 .dashboard .system-connection{
-  font-size: 0.85rem;
+  font-size: 0.75rem;
 }
 .dashboard .system-connection .conn-row
 {
-  line-height: 1.15;
-  gap: 6px;
+  line-height: 1;
+  gap: 2px;
 }
-.dashboard .system-connection .conn-dot {width: 9px; height: 9px;}
+.dashboard .system-connection .conn-item{
+  display: flex;
+  align-items: center;
+  gap:6px;
+}
+.dashboard .system-connection .conn-dot 
+{
+  display: inline-block;
+  width: 9px; height: 9px;
+  border-radius: 999px;
+  margin-left: 4px;}
+.dashboard .system-connection .conn-dot.ok{background-color: #22C55E;}
+.dashboard .system-connection .conn-dot.down{background-color: #EF4444;}
+.dashboard .system-connection .conn-dot.unknown {background-color:#9CA3AF;}
+
+
+/*map element - tooptip*/
+.has-tooltip {position: absolute;}
+.has-tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom:calc(100%+6px);
+  transform: translateX(0,0,0,.75);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s ease;
+  z-index: 20;
+}
+.has-tooltip::before{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(0,0,0,.75);
+  opacity: 0;
+  transition: opacity .15s ease;
+  z-index: 19;
+}
+.has-tooltip:hover::after,.has-tooltip:hover::before{opacity: 1;}

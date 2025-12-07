@@ -1,0 +1,74 @@
+/*固定在右下角的eqcard*/
+.eqcard-root.fixed{
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+}
+/*地圖座標模式*/
+.eqcard-root.absolute{
+    z-index: 80;
+    transform: translate(12px,-12px);
+}
+/*eqcard 樣式*/
+.eqcard{
+    min-width: 260px;
+    max-width: 320px;
+    background: #0B1220;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    color: var(--text);
+    overflow: hidden;
+}
+/*Title樣式*/
+.eqcard-header{
+    display: flex; align-items: center; gap:8px;
+    padding: 10px 12px;
+    background: rgb(255, 255, 255,.04);
+    border-bottom: 1px solid var(--border);
+}
+.eqcard-title{font-weight: 700; opacity: .9;}
+.eqcard-eqid {font-weight: 800; color: var(--text);}
+.eqcard-close{
+    margin-left: auto;
+    background: transparent; border: 0; color: var(--muted);
+    cursor: pointer; font-size: 18px; line-height: 1;
+    padding: 2px 6px; border-radius: 8px;
+}
+.eqcard-close:hover{
+    background-color: rgba(255,255,255,.06);
+    color: var(--text);
+}
+/*內容樣式*/
+.eqcard-body{
+    padding: 10px 12px; display: grid; gap:px;
+}
+/*每一列的配置*/
+.row{
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+}
+/*column name*/
+.row-key
+{
+    color: var(--muted);
+    font-size: 12px;
+}
+/*column value*/
+.row-value
+{
+    font-weight: 700;
+}
+/*state*/
+.badge{
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, .04);
+}
+/*(option) fixed boundary*/
+.eqcard-fixed-spacer{display: none;}

@@ -1,0 +1,36 @@
+.amr-icon{
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.amr-icon.run{
+    color: #22C55E;
+}
+.amr-icon.down{
+    color: #Ef4444;
+}
+.amr-icon.idle{
+    color: #FACC15;
+}
+.amr-icon.charge{
+    color: #0066CC
+}
+.amr-icon:hover
+{
+    transform: scale(1.1);
+}
+.amr-tooltip{
+    position: absolute;
+    top:-22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, .75);
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+}

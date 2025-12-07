@@ -1,0 +1,35 @@
+.map-legend{
+    position: absolute;
+    left:16px;
+    top:16px;
+    right: auto;
+    background: rgba(20, 25, 40, .09);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display:flex;
+    flex-direction: column;
+    gap:6px;
+    color: #fff;
+    font-size:14px;
+    font-family: "Segoe UI", sans-serif;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-color{
+    width: 18px;
+    height: 14px;
+    flex-shrink: 0;
+}
+/* 若想用狀態 class 控制顏色（可選） */
+.legend-item.RUN .legend-color { background: #00d06b; }
+.legend-item.IDLE .legend-color { background: #ffd700; }
+.legend-item.DOWN .legend-color { background: #ff4b4b; }
+.legend-item.CHARGE .legend-color { background: #3db2ff; }
